@@ -3,11 +3,21 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  build: { outDir: 'dist' },
+  build: {
+    outDir: 'dist',
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ['react', 'react-dom'],
+          icons: ['react-icons'],
+        },
+      },
+    },
+  },
   server: {
     proxy: {
-      '/api':    'http://localhost:3000',
-      '/images': 'http://localhost:3000',
+      '/api':    { target: 'http://localhost:3000', changeOrigin: true },
+      '/images': { target: 'http://localhost:3000', changeOrigin: true },
     },
   },
 });
